@@ -12,6 +12,8 @@ def sanitize_filename(raw_title: str) -> str:
     Removes or replaces characters not suitable for filenames,
     and converts spaces to underscores.
     """
+    if raw_title is None:
+        return ""  # or provide a default value like "untitled"
     sanitized = re.sub(r'[^\w\s-]', '', raw_title, flags=re.UNICODE)
     sanitized = sanitized.strip().replace(" ", "_")
     return sanitized
