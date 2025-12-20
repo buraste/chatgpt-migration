@@ -30,10 +30,10 @@ def extract_timestamp(conversation: dict) -> float:
 def format_date_from_timestamp(ts: float) -> str:
     """
     Given a Unix timestamp in seconds (float),
-    return a string in 'DD.MM.YYYY' format.
+    return a string in 'YYYY.MM.DD' format.
     """
     dt = datetime.utcfromtimestamp(ts)
-    return dt.strftime("%d.%m.%Y")
+    return dt.strftime("%Y.%m.%d")
 
 def main():
     # Default file to read from
@@ -63,8 +63,8 @@ def main():
         raw_title = conv.get("title", "untitled")
         clean_title = sanitize_filename(raw_title)
 
-        # Example filename: "1_Tavus_Kuşu_tüyü_Pazarı_09.02.2025.json"
-        filename = f"{index}_{clean_title}_{date_str}.json"
+        # Example filename: "2025.11.02_1_Tavus_Kuşu_tüyü_Pazarı.json"
+        filename = f"{date_str}_{index}_{clean_title}.json"
         filepath = os.path.join(output_folder, filename)
 
         with open(filepath, 'w', encoding='utf-8') as outfile:
@@ -74,3 +74,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
